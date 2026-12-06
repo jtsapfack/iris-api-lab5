@@ -1,6 +1,6 @@
 """Train the Iris classifier and save it with its metadata.
 
-Run at image build time (Dockerfile, stage 1):   python train.py model/model.joblib
+Run at image build time (Dockerfile, stage 1):  python train.py model/model.joblib
 """
 import json
 import sys

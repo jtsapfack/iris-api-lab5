@@ -1,0 +1,16 @@
+NAME       REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+iris-api   Deployment/iris-api   cpu: <unknown>/50%   2         5         2          2m26s
+iris-api   Deployment/iris-api   cpu: 98%/50%         2         5         2          3m16s
+iris-api   Deployment/iris-api   cpu: 370%/50%        2         5         2          4m16s
+iris-api   Deployment/iris-api   cpu: 370%/50%        2         5         5          4m31s
+iris-api   Deployment/iris-api   cpu: 254%/50%        2         5         5          5m16s
+iris-api   Deployment/iris-api   cpu: 167%/50%        2         5         5          6m1s
+iris-api   Deployment/iris-api   cpu: 22%/50%         2         5         5          7m16s
+iris-api   Deployment/iris-api   cpu: 2%/50%          2         5         5          8m1s
+$ kubectl get hpa iris-api   (quelques minutes apres l arret de load-gen)
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+iris-api   Deployment/iris-api   cpu: 2%/50%   2         5         3          8m35s
+NAME                        READY   STATUS    RESTARTS   AGE
+iris-api-579d477754-q5d9x   1/1     Running   0          6m41s
+iris-api-579d477754-sv64f   1/1     Running   0          4m19s
+iris-api-579d477754-zl8lq   1/1     Running   0          7m45s

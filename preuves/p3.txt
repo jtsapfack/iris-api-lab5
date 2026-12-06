@@ -1,0 +1,138 @@
+$ minikube start --driver=docker --cpus=2 --memory=3g
+* minikube v1.39.0 sur Microsoft Windows 11 Home 26H2
+* Utilisation du pilote docker basé sur la configuration de l'utilisateur
+* Utilisation du pilote Docker Desktop avec le privilège root
+* Démarrage du nœud "minikube" primary control-plane dans le cluster "minikube"
+* Extraction de l'image de base v0.0.51...
+* Téléchargement du préchargement de Kubernetes v1.37.0...
+    > gcr.io/k8s-minikube/kicbase:  0 B [__________________________] ?% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  0 B [__________________________] ?% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB  0.00% 2.67 KiB p/s E    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB  0.00% 2.67 KiB p/s E    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB  0.00% 2.67 KiB p/s E    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB  0.00% 2.50 KiB p/s E    > gcr.io/k8s-minikube/kicbase:  81.74 KiB / 507.61 MiB  0.02% 2.50 KiB p/s     > gcr.io/k8s-minikube/kicbase:  257.74 KiB / 507.61 MiB  0.05% 2.50 KiB p/s    > gcr.io/k8s-minikube/kicbase:  817.74 KiB / 507.61 MiB  0.16% 90.09 KiB p/    > gcr.io/k8s-minikube/kicbase:  1.64 MiB / 507.61 MiB  0.32% 90.09 KiB p/s     > gcr.io/k8s-minikube/kicbase:  2.64 MiB / 507.61 MiB  0.52% 90.09 KiB p/s     > gcr.io/k8s-minikube/kicbase:  3.63 MiB / 507.61 MiB  0.71% 395.79 KiB p/s    > gcr.io/k8s-minikube/kicbase:  4.69 MiB / 507.61 MiB  0.92% 395.79 KiB p/s    > gcr.io/k8s-minikube/kicbase:  5.72 MiB / 507.61 MiB  1.13% 395.79 KiB p/s    > gcr.io/k8s-minikube/kicbase:  6.78 MiB / 507.61 MiB  1.34% 717.77 KiB p/s    > gcr.io/k8s-minikube/kicbase:  6.88 MiB / 507.61 MiB  1.35% 717.77 KiB p/s    > gcr.io/k8s-minikube/kicbase:  7.75 MiB / 507.61 MiB  1.53% 717.77 KiB p/s    > gcr.io/k8s-minikube/kicbase:  8.25 MiB / 507.61 MiB  1.63% 833.22 KiB p/s    > gcr.io/k8s-minikube/kicbase:  9.35 MiB / 507.61 MiB  1.84% 833.22 KiB p/s    > gcr.io/k8s-minikube/kicbase:  10.44 MiB / 507.61 MiB  2.06% 833.22 KiB p/    > gcr.io/k8s-minikube/kicbase:  11.50 MiB / 507.61 MiB  2.27% 1.11 MiB p/s     > gcr.io/k8s-minikube/kicbase:  12.56 MiB / 507.61 MiB  2.48% 1.11 MiB p/s     > gcr.io/k8s-minikube/kicbase:  13.63 MiB / 507.61 MiB  2.68% 1.11 MiB p/s     > gcr.io/k8s-minikube/kicbase:  15.13 MiB / 507.61 MiB  2.98% 1.43 MiB p/s     > gcr.io/k8s-minikube/kicbase:  16.72 MiB / 507.61 MiB  3.29% 1.43 MiB p/s     > gcr.io/k8s-minikube/kicbase:  18.38 MiB / 507.61 MiB  3.62% 1.43 MiB p/s     > gcr.io/k8s-minikube/kicbase:  20.03 MiB / 507.61 MiB  3.95% 1.86 MiB p/s     > gcr.io/k8s-minikube/kicbase:  21.69 MiB / 507.61 MiB  4.27% 1.86 MiB p/s     > gcr.io/k8s-minikube/kicbase:  23.41 MiB / 507.61 MiB  4.61% 1.86 MiB p/s     > gcr.io/k8s-minikube/kicbase:  25.16 MiB / 507.61 MiB  4.96% 2.29 MiB p/s     > gcr.io/k8s-minikube/kicbase:  26.91 MiB / 507.61 MiB  5.30% 2.29 MiB p/s     > gcr.io/k8s-minikube/kicbase:  28.63 MiB / 507.61 MiB  5.64% 2.29 MiB p/s     > gcr.io/k8s-minikube/kicbase:  30.38 MiB / 507.61 MiB  5.98% 2.71 MiB p/s     > gcr.io/k8s-minikube/kicbase:  32.25 MiB / 507.61 MiB  6.35% 2.71 MiB p/s     > gcr.io/k8s-minikube/kicbase:  34.72 MiB / 507.61 MiB  6.84% 2.71 MiB p/s     > gcr.io/k8s-minikube/kicbase:  36.94 MiB / 507.61 MiB  7.28% 3.24 MiB p/s     > gcr.io/k8s-minikube/kicbase:  39.28 MiB / 507.61 MiB  7.74% 3.24 MiB p/s     > gcr.io/k8s-minikube/kicbase:  41.35 MiB / 507.61 MiB  8.15% 3.24 MiB p/s     > gcr.io/k8s-minikube/kicbase:  43.85 MiB / 507.61 MiB  8.64% 3.77 MiB p/s     > gcr.io/k8s-minikube/kicbase:  46.06 MiB / 507.61 MiB  9.07% 3.77 MiB p/s     > gcr.io/k8s-minikube/kicbase:  48.53 MiB / 507.61 MiB  9.56% 3.77 MiB p/s     > gcr.io/k8s-minikube/kicbase:  51.13 MiB / 507.61 MiB  10.07% 4.31 MiB p/s    > gcr.io/k8s-minikube/kicbase:  53.47 MiB / 507.61 MiB  10.53% 4.31 MiB p/s    > gcr.io/k8s-minikube/kicbase:  56.03 MiB / 507.61 MiB  11.04% 4.31 MiB p/s    > gcr.io/k8s-minikube/kicbase:  58.50 MiB / 507.61 MiB  11.53% 4.83 MiB p/s    > gcr.io/k8s-minikube/kicbase:  61.03 MiB / 507.61 MiB  12.02% 4.83 MiB p/s    > gcr.io/k8s-minikube/kicbase:  62.94 MiB / 507.61 MiB  12.40% 4.83 MiB p/s    > gcr.io/k8s-minikube/kicbase:  64.81 MiB / 507.61 MiB  12.77% 5.19 MiB p/s    > gcr.io/k8s-minikube/kicbase:  65.60 MiB / 507.61 MiB  12.92% 5.19 MiB p/s    > gcr.io/k8s-minikube/kicbase:  66.97 MiB / 507.61 MiB  13.19% 5.19 MiB p/s    > gcr.io/k8s-minikube/kicbase:  68.85 MiB / 507.61 MiB  13.56% 5.29 MiB p/s    > gcr.io/k8s-minikube/kicbase:  70.85 MiB / 507.61 MiB  13.96% 5.29 MiB p/s    > gcr.io/k8s-minikube/kicbase:  72.69 MiB / 507.61 MiB  14.32% 5.29 MiB p/s    > gcr.io/k8s-minikube/kicbase:  74.63 MiB / 507.61 MiB  14.70% 5.57 MiB p/s    > gcr.io/k8s-minikube/kicbase:  76.63 MiB / 507.61 MiB  15.10% 5.57 MiB p/s    > gcr.io/k8s-minikube/kicbase:  78.44 MiB / 507.61 MiB  15.45% 5.57 MiB p/s    > gcr.io/k8s-minikube/kicbase:  80.56 MiB / 507.61 MiB  15.87% 5.85 MiB p/s    > gcr.io/k8s-minikube/kicbase:  82.69 MiB / 507.61 MiB  16.29% 5.85 MiB p/s    > gcr.io/k8s-minikube/kicbase:  84.91 MiB / 507.61 MiB  16.73% 5.85 MiB p/s    > gcr.io/k8s-minikube/kicbase:  87.06 MiB / 507.61 MiB  17.15% 6.17 MiB p/s    > gcr.io/k8s-minikube/kicbase:  89.53 MiB / 507.61 MiB  17.64% 6.17 MiB p/s    > gcr.io/k8s-minikube/kicbase:  92.00 MiB / 507.61 MiB  18.12% 6.17 MiB p/s    > gcr.io/k8s-minikube/kicbase:  93.85 MiB / 507.61 MiB  18.49% 6.50 MiB p/s    > gcr.io/k8s-minikube/kicbase:  95.94 MiB / 507.61 MiB  18.90% 6.50 MiB p/s    > gcr.io/k8s-minikube/kicbase:  98.53 MiB / 507.61 MiB  19.41% 6.50 MiB p/s    > gcr.io/k8s-minikube/kicbase:  99.94 MiB / 507.61 MiB  19.69% 6.74 MiB p/s    > gcr.io/k8s-minikube/kicbase:  102.44 MiB / 507.61 MiB  20.18% 6.74 MiB p/    > gcr.io/k8s-minikube/kicbase:  104.97 MiB / 507.61 MiB  20.68% 6.74 MiB p/    > gcr.io/k8s-minikube/kicbase:  107.56 MiB / 507.61 MiB  21.19% 7.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  110.03 MiB / 507.61 MiB  21.68% 7.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  112.53 MiB / 507.61 MiB  22.17% 7.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  114.91 MiB / 507.61 MiB  22.64% 7.45 MiB p/    > gcr.io/k8s-minikube/kicbase:  117.44 MiB / 507.61 MiB  23.14% 7.45 MiB p/    > gcr.io/k8s-minikube/kicbase:  119.75 MiB / 507.61 MiB  23.59% 7.45 MiB p/    > gcr.io/k8s-minikube/kicbase:  123.31 MiB / 507.61 MiB  24.29% 7.88 MiB p/    > gcr.io/k8s-minikube/kicbase:  126.25 MiB / 507.61 MiB  24.87% 7.88 MiB p/    > gcr.io/k8s-minikube/kicbase:  129.47 MiB / 507.61 MiB  25.51% 7.88 MiB p/    > gcr.io/k8s-minikube/kicbase:  132.66 MiB / 507.61 MiB  26.13% 8.37 MiB p/    > gcr.io/k8s-minikube/kicbase:  135.75 MiB / 507.61 MiB  26.74% 8.37 MiB p/    > gcr.io/k8s-minikube/kicbase:  138.66 MiB / 507.61 MiB  27.32% 8.37 MiB p/    > gcr.io/k8s-minikube/kicbase:  141.44 MiB / 507.61 MiB  27.86% 8.78 MiB p/    > gcr.io/k8s-minikube/kicbase:  144.25 MiB / 507.61 MiB  28.42% 8.78 MiB p/    > gcr.io/k8s-minikube/kicbase:  146.94 MiB / 507.61 MiB  28.95% 8.78 MiB p/    > gcr.io/k8s-minikube/kicbase:  149.85 MiB / 507.61 MiB  29.52% 9.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  152.81 MiB / 507.61 MiB  30.11% 9.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  155.72 MiB / 507.61 MiB  30.68% 9.12 MiB p/    > gcr.io/k8s-minikube/kicbase:  158.66 MiB / 507.61 MiB  31.26% 9.48 MiB p/    > gcr.io/k8s-minikube/kicbase:  161.53 MiB / 507.61 MiB  31.82% 9.48 MiB p/    > gcr.io/k8s-minikube/kicbase:  164.25 MiB / 507.61 MiB  32.36% 9.48 MiB p/    > gcr.io/k8s-minikube/kicbase:  167.25 MiB / 507.61 MiB  32.95% 9.79 MiB p/    > gcr.io/k8s-minikube/kicbase:  170.25 MiB / 507.61 MiB  33.54% 9.79 MiB p/    > gcr.io/k8s-minikube/kicbase:  172.72 MiB / 507.61 MiB  34.03% 9.79 MiB p/    > gcr.io/k8s-minikube/kicbase:  175.22 MiB / 507.61 MiB  34.52% 10.01 MiB p    > gcr.io/k8s-minikube/kicbase:  177.44 MiB / 507.61 MiB  34.96% 10.01 MiB p    > gcr.io/k8s-minikube/kicbase:  178.91 MiB / 507.61 MiB  35.25% 10.01 MiB p    > gcr.io/k8s-minikube/kicbase:  180.56 MiB / 507.61 MiB  35.57% 9.94 MiB p/    > gcr.io/k8s-minikube/kicbase:  183.19 MiB / 507.61 MiB  36.09% 9.94 MiB p/    > gcr.io/k8s-minikube/kicbase:  185.91 MiB / 507.61 MiB  36.62% 9.94 MiB p/    > gcr.io/k8s-minikube/kicbase:  188.41 MiB / 507.61 MiB  37.12% 10.14 MiB p    > gcr.io/k8s-minikube/kicbase:  190.66 MiB / 507.61 MiB  37.56% 10.14 MiB p    > gcr.io/k8s-minikube/kicbase:  192.88 MiB / 507.61 MiB  38.00% 10.14 MiB p    > gcr.io/k8s-minikube/kicbase:  194.88 MiB / 507.61 MiB  38.39% 10.18 MiB p    > gcr.io/k8s-minikube/kicbase:  197.60 MiB / 507.61 MiB  38.93% 10.18 MiB p    > gcr.io/k8s-minikube/kicbase:  200.22 MiB / 507.61 MiB  39.44% 10.18 MiB p    > gcr.io/k8s-minikube/kicbase:  202.41 MiB / 507.61 MiB  39.88% 10.34 MiB p    > gcr.io/k8s-minikube/kicbase:  205.31 MiB / 507.61 MiB  40.45% 10.34 MiB p    > gcr.io/k8s-minikube/kicbase:  207.56 MiB / 507.61 MiB  40.89% 10.34 MiB p    > gcr.io/k8s-minikube/kicbase:  209.66 MiB / 507.61 MiB  41.30% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  211.78 MiB / 507.61 MiB  41.72% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  213.85 MiB / 507.61 MiB  42.13% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  215.91 MiB / 507.61 MiB  42.53% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  218.47 MiB / 507.61 MiB  43.04% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  220.91 MiB / 507.61 MiB  43.52% 10.45 MiB p    > gcr.io/k8s-minikube/kicbase:  223.03 MiB / 507.61 MiB  43.94% 10.54 MiB p    > gcr.io/k8s-minikube/kicbase:  224.53 MiB / 507.61 MiB  44.23% 10.54 MiB p    > gcr.io/k8s-minikube/kicbase:  226.16 MiB / 507.61 MiB  44.55% 10.54 MiB p    > gcr.io/k8s-minikube/kicbase:  228.41 MiB / 507.61 MiB  45.00% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  230.85 MiB / 507.61 MiB  45.48% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  233.06 MiB / 507.61 MiB  45.91% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  234.66 MiB / 507.61 MiB  46.23% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  236.78 MiB / 507.61 MiB  46.65% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  238.31 MiB / 507.61 MiB  46.95% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  240.91 MiB / 507.61 MiB  47.46% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  243.63 MiB / 507.61 MiB  48.00% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  246.47 MiB / 507.61 MiB  48.56% 10.44 MiB p    > gcr.io/k8s-minikube/kicbase:  249.10 MiB / 507.61 MiB  49.07% 10.64 MiB p    > gcr.io/k8s-minikube/kicbase:  251.63 MiB / 507.61 MiB  49.57% 10.64 MiB p    > gcr.io/k8s-minikube/kicbase:  254.22 MiB / 507.61 MiB  50.08% 10.64 MiB p    > gcr.io/k8s-minikube/kicbase:  256.44 MiB / 507.61 MiB  50.52% 10.75 MiB p    > gcr.io/k8s-minikube/kicbase:  258.91 MiB / 507.61 MiB  51.01% 10.75 MiB p    > gcr.io/k8s-minikube/kicbase:  261.91 MiB / 507.61 MiB  51.60% 10.75 MiB p    > gcr.io/k8s-minikube/kicbase:  264.81 MiB / 507.61 MiB  52.17% 10.95 MiB p    > gcr.io/k8s-minikube/kicbase:  267.75 MiB / 507.61 MiB  52.75% 10.95 MiB p    > gcr.io/k8s-minikube/kicbase:  271.13 MiB / 507.61 MiB  53.41% 10.95 MiB p    > gcr.io/k8s-minikube/kicbase:  274.41 MiB / 507.61 MiB  54.06% 11.28 MiB p    > gcr.io/k8s-minikube/kicbase:  277.53 MiB / 507.61 MiB  54.68% 11.28 MiB p    > gcr.io/k8s-minikube/kicbase:  280.69 MiB / 507.61 MiB  55.30% 11.28 MiB p    > gcr.io/k8s-minikube/kicbase:  284.00 MiB / 507.61 MiB  55.95% 11.58 MiB p    > gcr.io/k8s-minikube/kicbase:  287.31 MiB / 507.61 MiB  56.60% 11.58 MiB p    > gcr.io/k8s-minikube/kicbase:  290.47 MiB / 507.61 MiB  57.22% 11.58 MiB p    > gcr.io/k8s-minikube/kicbase:  293.75 MiB / 507.61 MiB  57.87% 11.88 MiB p    > gcr.io/k8s-minikube/kicbase:  296.88 MiB / 507.61 MiB  58.49% 11.88 MiB p    > gcr.io/k8s-minikube/kicbase:  299.94 MiB / 507.61 MiB  59.09% 11.88 MiB p    > gcr.io/k8s-minikube/kicbase:  303.10 MiB / 507.61 MiB  59.71% 12.12 MiB p    > gcr.io/k8s-minikube/kicbase:  305.44 MiB / 507.61 MiB  60.17% 12.12 MiB p    > gcr.io/k8s-minikube/kicbase:  308.88 MiB / 507.61 MiB  60.85% 12.12 MiB p    > gcr.io/k8s-minikube/kicbase:  310.72 MiB / 507.61 MiB  61.21% 12.16 MiB p    > gcr.io/k8s-minikube/kicbase:  311.78 MiB / 507.61 MiB  61.42% 12.16 MiB p    > gcr.io/k8s-minikube/kicbase:  314.75 MiB / 507.61 MiB  62.01% 12.16 MiB p    > gcr.io/k8s-minikube/kicbase:  317.97 MiB / 507.61 MiB  62.64% 12.15 MiB p    > gcr.io/k8s-minikube/kicbase:  320.47 MiB / 507.61 MiB  63.13% 12.15 MiB p    > gcr.io/k8s-minikube/kicbase:  324.22 MiB / 507.61 MiB  63.87% 12.15 MiB p    > gcr.io/k8s-minikube/kicbase:  327.16 MiB / 507.61 MiB  64.45% 12.36 MiB p    > gcr.io/k8s-minikube/kicbase:  330.10 MiB / 507.61 MiB  65.03% 12.36 MiB p    > gcr.io/k8s-minikube/kicbase:  333.10 MiB / 507.61 MiB  65.62% 12.36 MiB p    > gcr.io/k8s-minikube/kicbase:  335.97 MiB / 507.61 MiB  66.19% 12.51 MiB p    > gcr.io/k8s-minikube/kicbase:  338.78 MiB / 507.61 MiB  66.74% 12.51 MiB p    > gcr.io/k8s-minikube/kicbase:  341.66 MiB / 507.61 MiB  67.31% 12.51 MiB p    > gcr.io/k8s-minikube/kicbase:  344.81 MiB / 507.61 MiB  67.93% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  347.66 MiB / 507.61 MiB  68.49% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  349.88 MiB / 507.61 MiB  68.93% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  351.81 MiB / 507.61 MiB  69.31% 12.59 MiB p    > gcr.io/k8s-minikube/kicbase:  354.63 MiB / 507.61 MiB  69.86% 12.59 MiB p    > gcr.io/k8s-minikube/kicbase:  357.88 MiB / 507.61 MiB  70.50% 12.59 MiB p    > gcr.io/k8s-minikube/kicbase:  360.06 MiB / 507.61 MiB  70.93% 12.66 MiB p    > gcr.io/k8s-minikube/kicbase:  361.00 MiB / 507.61 MiB  71.12% 12.66 MiB p    > gcr.io/k8s-minikube/kicbase:  363.88 MiB / 507.61 MiB  71.69% 12.66 MiB p    > gcr.io/k8s-minikube/kicbase:  366.85 MiB / 507.61 MiB  72.27% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  369.78 MiB / 507.61 MiB  72.85% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  372.41 MiB / 507.61 MiB  73.37% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  375.88 MiB / 507.61 MiB  74.05% 12.74 MiB p    > gcr.io/k8s-minikube/kicbase:  378.63 MiB / 507.61 MiB  74.59% 12.74 MiB p    > gcr.io/k8s-minikube/kicbase:  381.41 MiB / 507.61 MiB  75.14% 12.74 MiB p    > gcr.io/k8s-minikube/kicbase:  382.44 MiB / 507.61 MiB  75.34% 12.62 MiB p    > gcr.io/k8s-minikube/kicbase:  385.41 MiB / 507.61 MiB  75.93% 12.62 MiB p    > gcr.io/k8s-minikube/kicbase:  387.78 MiB / 507.61 MiB  76.39% 12.62 MiB p    > gcr.io/k8s-minikube/kicbase:  389.69 MiB / 507.61 MiB  76.77% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  391.13 MiB / 507.61 MiB  77.05% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  393.41 MiB / 507.61 MiB  77.50% 12.58 MiB p    > gcr.io/k8s-minikube/kicbase:  396.47 MiB / 507.61 MiB  78.11% 12.50 MiB p    > gcr.io/k8s-minikube/kicbase:  399.88 MiB / 507.61 MiB  78.78% 12.50 MiB p    > gcr.io/k8s-minikube/kicbase:  403.00 MiB / 507.61 MiB  79.39% 12.50 MiB p    > gcr.io/k8s-minikube/kicbase:  406.06 MiB / 507.61 MiB  80.00% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  407.78 MiB / 507.61 MiB  80.33% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  409.69 MiB / 507.61 MiB  80.71% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  412.10 MiB / 507.61 MiB  81.18% 12.55 MiB p    > gcr.io/k8s-minikube/kicbase:  414.31 MiB / 507.61 MiB  81.62% 12.55 MiB p    > gcr.io/k8s-minikube/kicbase:  416.56 MiB / 507.61 MiB  82.06% 12.55 MiB p    > gcr.io/k8s-minikube/kicbase:  418.78 MiB / 507.61 MiB  82.50% 12.46 MiB p    > gcr.io/k8s-minikube/kicbase:  422.50 MiB / 507.61 MiB  83.23% 12.46 MiB p    > gcr.io/k8s-minikube/kicbase:  425.72 MiB / 507.61 MiB  83.87% 12.46 MiB p    > gcr.io/k8s-minikube/kicbase:  428.75 MiB / 507.61 MiB  84.47% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  431.16 MiB / 507.61 MiB  84.94% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  433.85 MiB / 507.61 MiB  85.47% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  436.10 MiB / 507.61 MiB  85.91% 12.70 MiB p    > gcr.io/k8s-minikube/kicbase:  438.78 MiB / 507.61 MiB  86.44% 12.70 MiB p    > gcr.io/k8s-minikube/kicbase:  441.25 MiB / 507.61 MiB  86.93% 12.70 MiB p    > gcr.io/k8s-minikube/kicbase:  444.00 MiB / 507.61 MiB  87.47% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  447.03 MiB / 507.61 MiB  88.07% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  448.47 MiB / 507.61 MiB  88.35% 12.73 MiB p    > gcr.io/k8s-minikube/kicbase:  450.72 MiB / 507.61 MiB  88.79% 12.63 MiB p    > gcr.io/k8s-minikube/kicbase:  453.50 MiB / 507.61 MiB  89.34% 12.63 MiB p    > gcr.io/k8s-minikube/kicbase:  455.94 MiB / 507.61 MiB  89.82% 12.63 MiB p    > gcr.io/k8s-minikube/kicbase:  458.44 MiB / 507.61 MiB  90.31% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  460.91 MiB / 507.61 MiB  90.80% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  463.47 MiB / 507.61 MiB  91.31% 12.65 MiB p    > gcr.io/k8s-minikube/kicbase:  466.00 MiB / 507.61 MiB  91.80% 12.64 MiB p    > gcr.io/k8s-minikube/kicbase:  468.16 MiB / 507.61 MiB  92.23% 12.64 MiB p    > gcr.io/k8s-minikube/kicbase:  470.78 MiB / 507.61 MiB  92.75% 12.64 MiB p    > gcr.io/k8s-minikube/kicbase:  473.28 MiB / 507.61 MiB  93.24% 12.61 MiB p    > gcr.io/k8s-minikube/kicbase:  475.44 MiB / 507.61 MiB  93.66% 12.61 MiB p    > gcr.io/k8s-minikube/kicbase:  477.53 MiB / 507.61 MiB  94.08% 12.61 MiB p    > gcr.io/k8s-minikube/kicbase:  479.63 MiB / 507.61 MiB  94.49% 12.48 MiB p    > gcr.io/k8s-minikube/kicbase:  481.66 MiB / 507.61 MiB  94.89% 12.48 MiB p    > gcr.io/k8s-minikube/kicbase:  483.53 MiB / 507.61 MiB  95.26% 12.48 MiB p    > gcr.io/k8s-minikube/kicbase:  484.56 MiB / 507.61 MiB  95.46% 12.21 MiB p    > gcr.io/k8s-minikube/kicbase:  487.16 MiB / 507.61 MiB  95.97% 12.21 MiB p    > gcr.io/k8s-minikube/kicbase:  489.56 MiB / 507.61 MiB  96.45% 12.21 MiB p    > gcr.io/k8s-minikube/kicbase:  491.81 MiB / 507.61 MiB  96.89% 12.20 MiB p    > gcr.io/k8s-minikube/kicbase:  494.10 MiB / 507.61 MiB  97.34% 12.20 MiB p    > gcr.io/k8s-minikube/kicbase:  496.06 MiB / 507.61 MiB  97.73% 12.20 MiB p    > gcr.io/k8s-minikube/kicbase:  497.97 MiB / 507.61 MiB  98.10% 12.07 MiB p    > gcr.io/k8s-minikube/kicbase:  499.91 MiB / 507.61 MiB  98.48% 12.07 MiB p    > gcr.io/k8s-minikube/kicbase:  502.10 MiB / 507.61 MiB  98.91% 12.07 MiB p    > gcr.io/k8s-minikube/kicbase:  504.28 MiB / 507.61 MiB  99.35% 11.97 MiB p    > gcr.io/k8s-minikube/kicbase:  507.03 MiB / 507.61 MiB  99.89% 11.97 MiB p    > gcr.io/k8s-minikube/kicbase:  507.61 MiB / 507.61 MiB  100.00% 11.22 MiB * Préparation de Kubernetes v1.37.0 sur containerd 2.3.4...
+* Configuration de CNI (Container Networking Interface)...
+* Vérification des composants Kubernetes...
+  - Utilisation de l'image gcr.io/k8s-minikube/storage-provisioner:v5
+* Modules activés: storage-provisioner, default-storageclass
+* Terminé ! kubectl est maintenant configuré pour utiliser "minikube" cluster et espace de noms "default" par défaut.
+
+$ minikube addons enable metrics-server
+* metrics-server est un addon maintenu par Kubernetes. Pour toute question, contactez minikube sur GitHub.
+Vous pouvez consulter la liste des mainteneurs de minikube sur : https://github.com/kubernetes/minikube/blob/master/OWNERS
+  - Utilisation de l'image registry.k8s.io/metrics-server/metrics-server:v0.9.0
+* Le module 'metrics-server' est activé
+
+$ kubectl get nodes
+NAME       STATUS     ROLES           AGE   VERSION
+minikube   NotReady   control-plane   13s   v1.37.0
+
+$ minikube image load iris-api:v1
+
+$ kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml
+namespace/iris created
+configmap/iris-config created
+
+$ kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
+deployment.apps/iris-api created
+service/iris-api created
+
+$ kubectl rollout status deployment/iris-api --timeout=180s
+Waiting for deployment "iris-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "iris-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "iris-api" successfully rolled out
+
+$ kubectl get pods -o wide
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+iris-api-57f65fcd4-gtvrx   1/1     Running   0          17s   10.244.0.5   minikube   <none>           <none>
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          17s   10.244.0.4   minikube   <none>           <none>
+
+$ kubectl exec deploy/iris-api -- id
+uid=10001(app) gid=10001(app) groups=10001(app)
+
+$ curl -s http://127.0.0.1:8080/
+{"service":"iris-api","version":"1.0.0","environment":"minikube","pod":"iris-api-57f65fcd4-gtvrx"}
+$ kubectl delete pod iris-api-57f65fcd4-gtvrx --wait=false
+pod "iris-api-57f65fcd4-gtvrx" deleted from iris namespace
+
+$ kubectl get pods
+NAME                       READY   STATUS        RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   0/1     Pending       0          0s
+iris-api-57f65fcd4-gtvrx   1/1     Terminating   0          22s
+iris-api-57f65fcd4-tpcwr   1/1     Running       0          22s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   0          3s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          25s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   0          7s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          29s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   0          10s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          32s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   0          13s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          35s
+
+$ kubectl exec iris-api-57f65fcd4-7mlwl -- python -c 'import os, signal; os.kill(1, signal.SIGTERM)'
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+iris-api-57f65fcd4-7mlwl   1/1     Running   0          18s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0          40s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS     AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   1 (4s ago)   22s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0            44s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS     AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   1 (8s ago)   26s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0            48s
+
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS      AGE
+iris-api-57f65fcd4-7mlwl   0/1     Running   1 (13s ago)   31s
+iris-api-57f65fcd4-tpcwr   1/1     Running   0             53s
+
+$ (12 x POST /predict puis 4 x GET /stats via le Service, depuis un pod curl)
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+     12 
+      6 "pod":"iris-api-57f65fcd4-7mlwl"
+      6 "pod":"iris-api-57f65fcd4-tpcwr"
+{"predictions":6,"backend":"memory","pod":"iris-api-57f65fcd4-tpcwr"}
+{"predictions":6,"backend":"memory","pod":"iris-api-57f65fcd4-tpcwr"}
+{"predictions":6,"backend":"memory","pod":"iris-api-57f65fcd4-7mlwl"}
+{"predictions":6,"backend":"memory","pod":"iris-api-57f65fcd4-tpcwr"}
+pod "curl-exp2" deleted from iris namespace
+
+$ curl -s -H 'X-API-Key: $KEY' http://127.0.0.1:8080/admin/config
+
+$ kubectl apply -f k8s/configmap.yaml
+configmap/iris-config configured
+
+$ curl -s -H 'X-API-Key: $KEY' http://127.0.0.1:8080/admin/config
+
+$ kubectl rollout restart deployment/iris-api && kubectl rollout status deployment/iris-api
+deployment.apps/iris-api restarted
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+deployment "iris-api" successfully rolled out
+
+$ curl -s -H 'X-API-Key: $KEY' http://127.0.0.1:8080/admin/config
+{"detail":"invalid API key"}
+$ kubectl apply -f k8s/hpa.yaml
+horizontalpodautoscaler.autoscaling/iris-api created
+
+$ kubectl get hpa
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+iris-api   Deployment/iris-api   cpu: 4%/50%   2         5         2          75s
+

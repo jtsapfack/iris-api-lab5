@@ -14,8 +14,8 @@ spec:
   strategy:
     type: RollingUpdate
     rollingUpdate:
-      maxSurge: 1         # max 1 extra pod
-      maxUnavailable: 0   # never < 2 ready
+      maxSurge: 1        # max 1 extra pod
+      maxUnavailable: 0  # never < 2 ready
   template:
     metadata:
       labels:
@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: iris-api
-          image: acrlab5tj2711.azurecr.io/iris-api:v1   # Part 4: ACR
+          image: acrlab5tj1020.azurecr.io/iris-api:v1  # Part 4: ACR
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -48,19 +48,19 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
-          startupProbe:      # model loading
+          startupProbe:    # model loading
             httpGet:
               path: /health
               port: http
             periodSeconds: 2
             failureThreshold: 30
-          readinessProbe:    # traffic if ready
+          readinessProbe:  # traffic if ready
             httpGet:
               path: /ready
               port: http
             periodSeconds: 5
             failureThreshold: 2
-          livenessProbe:     # restart if stuck
+          livenessProbe:   # restart if stuck
             httpGet:
               path: /health
               port: http

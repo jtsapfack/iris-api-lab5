@@ -1,0 +1,14 @@
+$ az identity create --resource-group rg-lab5-tj --name id-gh-lab5 --location belgiumcentral --tags course=dscc lab=lab5 -o none
+$ az identity federated-credential create ... --subject repo:jtsapfack/iris-api-lab5:ref:refs/heads/main
+Nom             Emetteur                                     Sujet
+--------------  -------------------------------------------  ------------------------------------------------
+fc-github-main  https://token.actions.githubusercontent.com  repo:jtsapfack/iris-api-lab5:ref:refs/heads/main
+OK: Reader
+OK: AcrPush
+OK: Azure Kubernetes Service Cluster User Role
+$ az role assignment list --assignee d56e9d61-2060-4fae-8849-1af08bde7b24 --all -o table
+Role                                        Portee
+------------------------------------------  ----------------------------------------------------------------------------------------------------------------------------------------------
+Reader                                      /subscriptions/<id>/resourceGroups/rg-lab5-tj
+AcrPush                                     /subscriptions/<id>/resourceGroups/rg-lab5-tj/providers/Microsoft.ContainerRegistry/registries/acrlab5tj1020
+Azure Kubernetes Service Cluster User Role  /subscriptions/<id>/resourcegroups/rg-lab5-tj/providers/Microsoft.ContainerService/managedClusters/aks-lab5-tj

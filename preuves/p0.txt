@@ -1,0 +1,48 @@
+$ bash scripts/verifier-outils.sh
+== Outils du Lab 5 ==
+  [OK]  docker trouve : /c/Program Files/Docker/Docker/resources/bin/docker
+  [OK]  az trouve : /c/Program Files/Microsoft SDKs/Azure/CLI2/wbin/az
+  [OK]  kubectl trouve : /c/Program Files/Docker/Docker/resources/bin/kubectl
+  [OK]  minikube trouve : /c/Program Files/Kubernetes/Minikube/minikube
+  [OK]  git trouve : /ucrt64/bin/git
+  [OK]  le moteur Docker repond (version 29.10.1)
+  [OK]  Azure CLI 2.94.0
+  [OK]  connecte a Azure, abonnement : Azure for Students
+  [OK]  kubectl v1.36.1
+  [OK]  v1.39.0
+  [OK]  Git Bash : MSYS_NO_PATHCONV=1
+
+Tout est pret. Bon lab !
+
+$ bash scripts/trouver-region.sh
+Lecture de la strategie 'Allowed resource deployment regions'...
+Regions autorisees : belgiumcentral germanywestcentral polandcentral spaincentral switzerlandnorth
+
+belgiumcentral       vCPU utilises/limite : 0	6
+    Standard_B2als_v2    disponible
+    Standard_B2as_v2     disponible
+    Standard_B2s_v2      disponible
+    Standard_D2as_v5     disponible
+    Standard_D2s_v5      disponible
+germanywestcentral   vCPU utilises/limite : 0	6
+polandcentral        vCPU utilises/limite : 0	6
+    Standard_B2als_v2    disponible
+    Standard_B2as_v2     disponible
+    Standard_B2s_v2      disponible
+    Standard_D2as_v5     disponible
+    Standard_D2s_v5      disponible
+spaincentral         vCPU utilises/limite : 0	6
+    Standard_B2als_v2    disponible
+    Standard_B2as_v2     disponible
+    Standard_B2s_v2      disponible
+    Standard_D2as_v5     disponible
+    Standard_D2s_v5      disponible
+switzerlandnorth     vCPU utilises/limite : 0	6
+
+Proposition : LOCATION=belgiumcentral  NODE_SIZE=Standard_B2als_v2
+Reportez ces deux valeurs dans ~/lab5.env (LOCATION=... et NODE_SIZE=...).
+
+$ echo "$RG | $LOCATION | $NODE_SIZE | $ACR_NAME | $AKS_NAME"
+scripts/executer-lab5.sh: line 16: RG: unbound variable
+$ echo "$RG | $LOCATION | $NODE_SIZE | $ACR_NAME | $AKS_NAME"
+rg-lab5-tj | belgiumcentral | Standard_B2als_v2 | acrlab5tj1020 | aks-lab5-tj

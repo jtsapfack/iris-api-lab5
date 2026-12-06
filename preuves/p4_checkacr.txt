@@ -1,0 +1,2 @@
+$ az aks check-acr --resource-group rg-lab5-tj --name aks-lab5-tj --acr acrlab5tj1020.azurecr.io
+ERROR: Permission denied when trying to write to C:\Users\tsapf\AppData\Local\Temp\tmp0tzpyth5. Please ensure you have write access to this file, or specify a different file path using the --file/-f argument.

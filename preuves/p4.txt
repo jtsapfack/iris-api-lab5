@@ -1,0 +1,91 @@
+$ az vm list-usage --location belgiumcentral -o table | grep -iE 'Total Regional|Basv2|BSv2|DASv5'
+Standard Basv2 Family vCPUs                  2               10
+Total Regional Low-priority vCPUs            0               3
+Total Regional vCPUs                         2               6
+Standard Bsv2 Family vCPUs                   0               10
+Standard DASv5 Family vCPUs                  0               0
+
+$ az aks show --resource-group rg-lab5-tj --name aks-lab5-tj -o table --query '{Etat:provisioningState,Alim:powerState.code,Version:currentKubernetesVersion,Tier:sku.tier,Noeuds:agentPoolProfiles[0].count,Taille:agentPoolProfiles[0].vmSize}'
+Etat       Alim     Version    Tier    Noeuds    Taille
+---------  -------  ---------  ------  --------  -----------------
+Succeeded  Running  1.36.5     Free    1         Standard_B2als_v2
+
+$ az aks get-credentials --resource-group rg-lab5-tj --name aks-lab5-tj --overwrite-existing
+WARNING: Merged "aks-lab5-tj" as current context in C:\Users\tsapf\.kube\config
+
+$ kubectl get nodes -o wide
+NAME                                STATUS   ROLES    AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+aks-nodepool1-73030609-vmss000000   Ready    <none>   6m11s   v1.36.5   10.224.0.4    <none>        Ubuntu 24.04.5 LTS   6.8.0-1073-azure (amd64)   containerd://2.3.7-4
+
+$ az aks check-acr --resource-group rg-lab5-tj --name aks-lab5-tj --acr acrlab5tj1020.azurecr.io | tail -3
+ERROR: Permission denied when trying to write to C:\Users\tsapf\AppData\Local\Temp\tmpr1tq68oc. Please ensure you have write access to this file, or specify a different file path using the --file/-f argument.
+
+$ kubectl apply -f k8s/namespace.yaml
+namespace/iris created
+
+$ kubectl apply -f k8s/
+configmap/iris-config created
+deployment.apps/iris-api created
+horizontalpodautoscaler.autoscaling/iris-api created
+namespace/iris unchanged
+service/iris-api created
+
+$ kubectl rollout status deployment/iris-api --timeout=300s
+Waiting for deployment "iris-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "iris-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "iris-api" successfully rolled out
+
+$ kubectl get svc iris-api
+NAME       TYPE           CLUSTER-IP    EXTERNAL-IP    PORT(S)        AGE
+iris-api   LoadBalancer   10.0.179.65   9.160.156.67   80:32431/TCP   20s
+
+$ curl -s http://9.160.156.67/
+{"service":"iris-api","version":"1.0.0","environment":"aks","pod":"iris-api-7f67fc778c-hdp7g"}
+$ curl -s -X POST http://9.160.156.67/predict -H "Content-Type: application/json" -d '{"features": [5.9, 3.0, 4.2, 1.5]}'
+{"class":"versicolor","confidence":0.98,"probabilities":{"setosa":0.0,"versicolor":0.98,"virginica":0.02},"version":"1.0.0","pod":"iris-api-7f67fc778c-s2lkh"}
+$ kubectl set image deployment/iris-api iris-api=acrlab5tj1020.azurecr.io/iris-api:v2
+deployment.apps/iris-api image updated
+
+$ kubectl rollout status deployment/iris-api
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "iris-api" rollout to finish: 1 old replicas are pending termination...
+deployment "iris-api" successfully rolled out
+
+$ kubectl rollout history deployment/iris-api
+deployment.apps/iris-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         v2.0.0 (set image)
+
+
+$ kubectl set image deployment/iris-api iris-api=acrlab5tj1020.azurecr.io/iris-api:v9
+deployment.apps/iris-api image updated
+
+$ kubectl get pods
+NAME                        READY   STATUS             RESTARTS   AGE
+iris-api-579d477754-kr4vq   1/1     Running            0          73s
+iris-api-579d477754-zl8lq   1/1     Running            0          57s
+iris-api-85794b87b7-n8kbh   0/1     ImagePullBackOff   0          46s
+
+$ kubectl rollout undo deployment/iris-api
+Warning: resource deployments/iris-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/iris-api rolled back
+
+$ kubectl rollout status deployment/iris-api
+deployment "iris-api" successfully rolled out
+
+== Boucle pendant le rolling update (comptage) ==
+     35 "version":"1.0.0"
+     81 "version":"2.0.0"
+$ kubectl delete pod iris-api-579d477754-kr4vq --wait=false
+pod "iris-api-579d477754-kr4vq" deleted from iris namespace
+
+$ kubectl get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+iris-api-579d477754-q5d9x   1/1     Running   0          15s
+iris-api-579d477754-zl8lq   1/1     Running   0          79s
+

@@ -1,0 +1,13 @@
+$ curl -s -H "X-API-Key: $KEY" $URL/admin/config
+{"version":"1.0.0","environment":"minikube","log_level":"INFO","model":{"accuracy":0.9,"sklearn":"1.9.1","trained_at":"2026-12-06T08:45:33+00:00"},"pod":"iris-api-54f8864469-fswz9"}
+$ sed -i 's/LOG_LEVEL: "INFO"/LOG_LEVEL: "DEBUG"/' k8s/configmap.yaml && kubectl apply -f k8s/configmap.yaml
+configmap/iris-config configured
+
+$ curl -s -H "X-API-Key: $KEY" $URL/admin/config
+{"version":"1.0.0","environment":"minikube","log_level":"INFO","model":{"accuracy":0.9,"sklearn":"1.9.1","trained_at":"2026-12-06T08:45:33+00:00"},"pod":"iris-api-54f8864469-fswz9"}
+$ kubectl rollout restart deployment/iris-api && kubectl rollout status deployment/iris-api
+deployment.apps/iris-api restarted
+deployment "iris-api" successfully rolled out
+
+$ curl -s -H "X-API-Key: $KEY" $URL/admin/config
+{"version":"1.0.0","environment":"minikube","log_level":"DEBUG","model":{"accuracy":0.9,"sklearn":"1.9.1","trained_at":"2026-12-06T08:45:33+00:00"},"pod":"iris-api-6969d96c88-g7f99"}

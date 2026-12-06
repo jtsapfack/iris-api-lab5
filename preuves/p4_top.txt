@@ -1,0 +1,64 @@
+10:06:46
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-zl8lq   37m          99Mi            
+NAME                        READY   STATUS    RESTARTS   AGE    IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-q5d9x   1/1     Running   0          63s    10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          2m7s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          31s    10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>
+10:07:17
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-q5d9x   221m         99Mi            
+iris-api-579d477754-zl8lq   98m          99Mi            
+load-gen                    138m         1Mi             
+NAME                        READY   STATUS    RESTARTS   AGE     IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-q5d9x   1/1     Running   0          94s     10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          2m38s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          62s     10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>
+10:07:48
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-q5d9x   221m         99Mi            
+iris-api-579d477754-zl8lq   98m          99Mi            
+load-gen                    138m         1Mi             
+NAME                        READY   STATUS    RESTARTS   AGE    IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-q5d9x   1/1     Running   0          2m5s   10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          3m9s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          93s    10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>
+10:08:18
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-q5d9x   370m         100Mi           
+iris-api-579d477754-zl8lq   370m         100Mi           
+load-gen                    138m         1Mi             
+NAME                        READY   STATUS    RESTARTS   AGE     IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-59b5r   0/1     Running   0          13s     10.244.0.35    aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-q5d9x   1/1     Running   0          2m35s   10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-sv64f   0/1     Running   0          13s     10.244.0.165   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-x5vhz   0/1     Running   0          13s     10.244.0.207   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          3m39s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          2m3s    10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>
+10:08:49
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-q5d9x   370m         100Mi           
+iris-api-579d477754-zl8lq   370m         100Mi           
+load-gen                    138m         1Mi             
+NAME                        READY   STATUS    RESTARTS   AGE     IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-59b5r   1/1     Running   0          44s     10.244.0.35    aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-q5d9x   1/1     Running   0          3m6s    10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-sv64f   1/1     Running   0          44s     10.244.0.165   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-x5vhz   1/1     Running   0          44s     10.244.0.207   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          4m10s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          2m34s   10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>
+10:09:20
+NAME                        CPU(cores)   MEMORY(bytes)   
+iris-api-579d477754-59b5r   175m         99Mi            
+iris-api-579d477754-q5d9x   259m         100Mi           
+iris-api-579d477754-sv64f   202m         99Mi            
+iris-api-579d477754-x5vhz   182m         99Mi            
+iris-api-579d477754-zl8lq   249m         100Mi           
+load-gen                    131m         1Mi             
+NAME                        READY   STATUS    RESTARTS   AGE     IP             NODE                                NOMINATED NODE   READINESS GATES
+iris-api-579d477754-59b5r   1/1     Running   0          75s     10.244.0.35    aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-q5d9x   1/1     Running   0          3m37s   10.244.0.218   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-sv64f   1/1     Running   0          75s     10.244.0.165   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-x5vhz   1/1     Running   0          75s     10.244.0.207   aks-nodepool1-73030609-vmss000000   <none>           <none>
+iris-api-579d477754-zl8lq   1/1     Running   0          4m41s   10.244.0.124   aks-nodepool1-73030609-vmss000000   <none>           <none>
+load-gen                    1/1     Running   0          3m5s    10.244.0.229   aks-nodepool1-73030609-vmss000000   <none>           <none>

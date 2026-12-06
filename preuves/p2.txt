@@ -1,0 +1,180 @@
+$ az group create --name rg-lab5-tj --location belgiumcentral --tags course=dscc lab=lab5 -o table
+Location        Name
+--------------  ----------
+belgiumcentral  rg-lab5-tj
+
+$ az acr check-name --name acrlab5tj1020 -o table
+AvailableLoginServerName    NameAvailable
+--------------------------  ---------------
+acrlab5tj1020.azurecr.io    True
+
+$ az acr create --resource-group rg-lab5-tj --name acrlab5tj1020 --location belgiumcentral --sku Basic --tags course=dscc lab=lab5 -o table
+NAME           RESOURCE GROUP    LOCATION        SKU    LOGIN SERVER              CREATION DATE         ADMIN ENABLED
+-------------  ----------------  --------------  -----  ------------------------  --------------------  ---------------
+acrlab5tj1020  rg-lab5-tj        belgiumcentral  Basic  acrlab5tj1020.azurecr.io  2026-12-06T08:52:52Z  False
+
+$ az acr login --name acrlab5tj1020
+Login Succeeded
+
+$ docker tag iris-api:v1 acrlab5tj1020.azurecr.io/iris-api:v1
+
+$ docker push acrlab5tj1020.azurecr.io/iris-api:v1
+The push refers to repository [acrlab5tj1020.azurecr.io/iris-api]
+4c08e412a493: Waiting
+0a69011ed158: Waiting
+44136fa355b3: Waiting
+40748add9f4f: Waiting
+4c08e412a493: Waiting
+0a69011ed158: Waiting
+44136fa355b3: Waiting
+40748add9f4f: Waiting
+44136fa355b3: Pushed
+3b257888febe: Waiting
+c088b11f575c: Waiting
+c088b11f575c: Waiting
+4c08e412a493: Pushed
+0a69011ed158: Pushed
+3e30c110e35e: Waiting
+3c4f9b737978: Waiting
+3e30c110e35e: Waiting
+3c4f9b737978: Waiting
+daa957b88deb: Waiting
+c088b11f575c: Pushed
+3c4f9b737978: Waiting
+daa957b88deb: Waiting
+5b8038699b67: Waiting
+3e30c110e35e: Pushed
+5b8038699b67: Waiting
+ffc2d130d0c8: Waiting
+3c4f9b737978: Pushed
+5b8038699b67: Waiting
+ffc2d130d0c8: Waiting
+5b8038699b67: Waiting
+ffc2d130d0c8: Waiting
+ffc2d130d0c8: Pushed
+5b8038699b67: Pushed
+3b257888febe: Pushed
+40748add9f4f: Pushed
+daa957b88deb: Pushed
+v1: digest: sha256:6f62ecc779d1720677a58b136e448d2533211f15ef3c0fa71cd194c9ca2bf2fa size: 856
+
+$ docker build --build-arg APP_VERSION=2.0.0 -t acrlab5tj1020.azurecr.io/iris-api:v2 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.21kB 0.0s done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 127B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 4.16kB 0.0s done
+#6 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#7 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#7 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#7 CACHED
+
+#8 [builder 2/7] RUN python -m venv /opt/venv
+#8 CACHED
+
+#9 [builder 3/7] WORKDIR /build
+#9 CACHED
+
+#10 [builder 4/7] COPY requirements.txt .
+#10 CACHED
+
+#11 [builder 5/7] RUN pip install -r requirements.txt
+#11 CACHED
+
+#12 [builder 6/7] COPY train.py .
+#12 CACHED
+
+#13 [builder 7/7] RUN python train.py /build/model/model.joblib
+#13 CACHED
+
+#14 [runtime 2/6] RUN groupadd --system --gid 10001 app  && useradd --system --uid 10001 --gid app --no-create-home app
+#14 0.800 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#14 DONE 0.8s
+
+#15 [runtime 3/6] WORKDIR /app
+#15 DONE 0.1s
+
+#16 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#16 DONE 7.5s
+
+#17 [runtime 5/6] COPY --from=builder /build/model ./model
+#17 DONE 0.1s
+
+#18 [runtime 6/6] COPY app ./app
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 22.8s done
+#19 exporting manifest sha256:6551f123bf3895993ddf1a4729c6fdc4f3240f0967666b70cb159ef637718e09 0.0s done
+#19 exporting config sha256:347c5a04e494dab0a88c7fe6784fe614e7a737a22ab2db5b154f87e25b4be87a 0.0s done
+#19 exporting attestation manifest sha256:2bbc6e9c78d9244f24e5c526dc9cdb5a287f982abf5e96a79e808b4d7986b447 0.0s done
+#19 exporting manifest list sha256:66f0107eb6551de7f66a89dab207c6dec07450d03c011a77dc1bef5bb4c13fb2 0.0s done
+#19 naming to acrlab5tj1020.azurecr.io/iris-api:v2
+#19 naming to acrlab5tj1020.azurecr.io/iris-api:v2 done
+#19 unpacking to acrlab5tj1020.azurecr.io/iris-api:v2
+#19 unpacking to acrlab5tj1020.azurecr.io/iris-api:v2 5.4s done
+#19 DONE 28.4s
+
+$ docker push acrlab5tj1020.azurecr.io/iris-api:v2
+The push refers to repository [acrlab5tj1020.azurecr.io/iris-api]
+0a69011ed158: Waiting
+e5369ed78a2c: Waiting
+44136fa355b3: Waiting
+40748add9f4f: Waiting
+0a69011ed158: Waiting
+e5369ed78a2c: Waiting
+44136fa355b3: Already exists
+40748add9f4f: Waiting
+3b257888febe: Waiting
+792cac8fa022: Waiting
+0a69011ed158: Layer already exists
+c088b11f575c: Layer already exists
+40748add9f4f: Layer already exists
+3b257888febe: Layer already exists
+aa9054676073: Waiting
+e5369ed78a2c: Pushed
+2e587970536d: Pushed
+d0807d5ff314: Waiting
+d633a08efadf: Pushed
+aa9054676073: Pushed
+d0807d5ff314: Pushed
+792cac8fa022: Pushed
+v2: digest: sha256:66f0107eb6551de7f66a89dab207c6dec07450d03c011a77dc1bef5bb4c13fb2 size: 856
+
+$ az acr repository show-tags --name acrlab5tj1020 --repository iris-api -o table
+Result
+--------
+v1
+v2
+
+$ az acr show --name acrlab5tj1020 --query {admin:adminUserEnabled, sku:sku.name, region:location} -o table
+ERROR: argument --query: invalid jmespath_type value: '{admin:adminUserEnabled,'
+To learn more about --query, please visit: 'https://learn.microsoft.com/cli/azure/query-azure-cli'
+
+$ az acr show --name acrlab5tj1020 --query "{admin:adminUserEnabled, sku:sku.name, region:location}" -o table
+Admin    Sku    Region
+-------  -----  --------------
+False    Basic  belgiumcentral
+

@@ -1,7 +1,7 @@
 .venv/
-venv/
 __pycache__/
-*.pyc
 .pytest_cache/
 model/
 .env
+*.env
+preuves/*_run.log

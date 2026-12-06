@@ -1,0 +1,22 @@
+$ curl -s /
+{"service":"iris-api","version":"1.0.0","environment":"local","pod":"LAPTOP-2L3HDMTA"}
+$ curl -s /health
+{"status":"ok"}
+$ curl -s /ready
+{"status":"ready","model":{"accuracy":0.9,"sklearn":"1.9.1","trained_at":"2026-12-06T07:55:48+00:00"}}
+$ curl -s -X POST /predict -d {"features":[6.3,3.3,6.0,2.5]}
+{"class":"virginica","confidence":1.0,"probabilities":{"setosa":0.0,"versicolor":0.0,"virginica":1.0},"version":"1.0.0","pod":"LAPTOP-2L3HDMTA"}
+$ curl -s -X POST /predict -d {"features":[5.1,3.5,1.4,0.2]}
+{"class":"setosa","confidence":1.0,"probabilities":{"setosa":1.0,"versicolor":0.0,"virginica":0.0},"version":"1.0.0","pod":"LAPTOP-2L3HDMTA"}
+$ curl -s -X POST /predict -d {"features":[5.9,3.0,4.2,1.5]}
+{"class":"versicolor","confidence":0.98,"probabilities":{"setosa":0.0,"versicolor":0.98,"virginica":0.02},"version":"1.0.0","pod":"LAPTOP-2L3HDMTA"}
+$ curl -s -w "%{http_code}" -X POST /predict -d {"features":[1,2]}
+{"detail":[{"type":"too_short","loc":["body","features"],"msg":"List should have at least 4 items after validation, not 2","input":[1,2],"ctx":{"field_type":"List","min_length":4,"actual_length":2}}]}
+HTTP 422
+$ curl -s /stats
+{"predictions":3,"backend":"memory","pod":"LAPTOP-2L3HDMTA"}
+$ curl -s /admin/config  (sans clé)
+{"detail":"invalid API key"}
+HTTP 401
+$ curl -s -H "X-API-Key: ***" /admin/config
+{"version":"1.0.0","environment":"local","log_level":"INFO","model":{"accuracy":0.9,"sklearn":"1.9.1","trained_at":"2026-12-06T07:55:48+00:00"},"pod":"LAPTOP-2L3HDMTA"}
