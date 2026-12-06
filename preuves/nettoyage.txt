@@ -1,0 +1,24 @@
+$ kubectl delete namespace iris
+namespace "iris" deleted
+
+$ az group delete --name rg-lab5-tj --yes --no-wait
+
+$ az group exists --name rg-lab5-tj
+false
+
+$ az group list --query "[?starts_with(name, 'MC_rg-lab5')].name" -o tsv
+
+$ az resource list --tag lab=lab5 -o table
+
+
+$ docker image rm iris-api:v1 iris-api:naive acrlab5tj1020.azurecr.io/iris-api:v1 acrlab5tj1020.azurecr.io/iris-api:v2
+4 tags supprimés
+$ minikube status
+* Profil "minikube" introuvable. Exécutez "minikube profile list" pour afficher tous les profils.
+  Pour démarrer un cluster, exécutez : "minikube start"
+$ kubectl config get-contexts
+CURRENT   NAME   CLUSTER   AUTHINFO   NAMESPACE
+$ az group list -o table
+Name              Location        Status
+----------------  --------------  ---------
+NetworkWatcherRG  belgiumcentral  Succeeded

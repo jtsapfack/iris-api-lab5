@@ -1,0 +1,15 @@
+$ kubectl get deployment iris-api -o wide
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                      SELECTOR
+iris-api   2/2     2            2           16m   iris-api     acrlab5tj1020.azurecr.io/iris-api:1af93ff   app=iris-api
+$ az acr repository show-tags --name acrlab5tj1020 --repository iris-api -o table
+Result
+--------
+1af93ff
+e1aa03f
+v1
+v2
+$ curl -s http://9.160.156.67/
+{"service":"iris-api (CI/CD AKS belgiumcentral)","version":"1af93ff","environment":"aks","pod":"iris-api-76b5f6d978-7bnhf"}
+1af93ff Change root message (etape 8.8)
+e1aa03f Lab 5 (rerun): AKS belgiumcentral, acrlab5tj1020, scripts et preuves
+1ed3ebc Change root message

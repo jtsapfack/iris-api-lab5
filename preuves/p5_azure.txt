@@ -12,3 +12,7 @@ Role                                        Portee
 Reader                                      /subscriptions/<id>/resourceGroups/rg-lab5-tj
 AcrPush                                     /subscriptions/<id>/resourceGroups/rg-lab5-tj/providers/Microsoft.ContainerRegistry/registries/acrlab5tj1020
 Azure Kubernetes Service Cluster User Role  /subscriptions/<id>/resourcegroups/rg-lab5-tj/providers/Microsoft.ContainerService/managedClusters/aks-lab5-tj
+$ az identity federated-credential create --name fc-github-main-ids --subject "repo:jtsapfack@66971535/iris-api-lab5@1461909758:ref:refs/heads/main" ...
+Nom                 Sujet
+------------------  --------------------------------------------------------------------
+fc-github-main-ids  repo:jtsapfack@66971535/iris-api-lab5@1461909758:ref:refs/heads/main

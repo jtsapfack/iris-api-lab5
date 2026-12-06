@@ -1,0 +1,6 @@
+  audience: api://AzureADTokenExchange
+Federated token details:
+ issuer - https://token.actions.githubusercontent.com
+ audience - api://AzureADTokenExchange
+Attempting Azure CLI login by using OIDC...
+Azure CLI login succeeds by using OIDC.

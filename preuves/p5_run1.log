@@ -1,0 +1,175 @@
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+* test (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  * Install dependencies
+  * Train the model and run the tests
+  * Post Run actions/setup-python@v7
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+* test (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  * Install dependencies
+  * Train the model and run the tests
+  * Post Run actions/setup-python@v7
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+* test (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  * Train the model and run the tests
+  * Post Run actions/setup-python@v7
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+* build-push (ID 146026290984)
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+* build-push (ID 146026290984)
+  ✓ Set up job
+  * Run actions/checkout@v7
+  * Azure login (OIDC, no stored password)
+  * Compute the image name
+  * Build and push to ACR (amd64 runner)
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+* build-push (ID 146026290984)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  * Azure login (OIDC, no stored password)
+  * Compute the image name
+  * Build and push to ACR (amd64 runner)
+  * Post Azure login (OIDC, no stored password)
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+* build-push (ID 146026290984)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  X Azure login (OIDC, no stored password)
+  - Compute the image name
+  - Build and push to ACR (amd64 runner)
+  * Post Azure login (OIDC, no stored password)
+  * Post Run actions/checkout@v7
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+X build-push in 14s (ID 146026290984)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  X Azure login (OIDC, no stored password)
+  - Compute the image name
+  - Build and push to ACR (amd64 runner)
+  ✓ Post Azure login (OIDC, no stored password)
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+- deploy (ID 146026369453)
+X main ci-cd-aks · 47631915646
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 20s (ID 146026179472)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  ✓ Run actions/setup-python@v7
+  ✓ Install dependencies
+  ✓ Train the model and run the tests
+  ✓ Post Run actions/setup-python@v7
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+X build-push in 14s (ID 146026290984)
+  ✓ Set up job
+  ✓ Run actions/checkout@v7
+  X Azure login (OIDC, no stored password)
+  - Compute the image name
+  - Build and push to ACR (amd64 runner)
+  ✓ Post Azure login (OIDC, no stored password)
+  ✓ Post Run actions/checkout@v7
+  ✓ Complete job
+- deploy (ID 146026369453)
+exit=1
